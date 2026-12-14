@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LibraNova | Multi-Media Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">L</span><div><b>LibraNova</b><small>MEDIA MANAGEMENT</small></div></div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="catalogue">▤ <span>Media catalogue</span></button>
+      <button class="nav-link" data-page="members">♙ <span>Members</span></button>
+      <button class="nav-link" data-page="transactions">⇄ <span>Transactions</span></button>
+      <button class="nav-link" data-page="reports">▥ <span>Reports</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div> Local C backend</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">CAMPUS RESOURCE PLATFORM</p><h1 id="page-title">Dashboard</h1></div>
+      <div class="top-actions"><span class="admin-pill">● Administrator</span><button class="primary" id="quick-add">+ Add media</button></div>
+    </header>
+
+    <section id="dashboard-page" class="page active">
+      <div class="welcome"><div><p class="eyebrow">LIBRARY OVERVIEW</p><h2>One place for every kind of media.</h2><p>Manage physical collections and digital resources from a unified catalogue.</p></div><div class="welcome-icon">✦</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">Total media records</span><strong id="stat-total">0</strong><small>Across all categories</small></article>
+        <article class="stat-card"><span class="stat-label">Physical records</span><strong id="stat-physical">0</strong><small>Books, discs, devices and more</small></article>
+        <article class="stat-card"><span class="stat-label">Digital records</span><strong id="stat-digital">0</strong><small>Digital resources and licences</small></article>
+        <article class="stat-card"><span class="stat-label">Available copies</span><strong id="stat-available">0</strong><small>Copies or licences available</small></article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Explore categories</h2></div><button class="text-button" data-go="catalogue">View catalogue →</button></div>
+      <div class="category-grid" id="category-cards"></div>
+      <div class="section-heading"><div><p class="eyebrow">RECENTLY ADDED</p><h2>Latest media</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Creator</th><th>Type</th><th>Availability</th></tr></thead><tbody id="recent-table"></tbody></table></div>
+    </section>
+
+    <section id="catalogue-page" class="page">
+      <div class="section-heading"><div><p class="eyebrow">COLLECTION CONTROL</p><h2>Media catalogue</h2><p class="muted">Add books, films, music, games, or any custom media category.</p></div><button class="primary" id="catalogue-add">+ Add media</button></div>
+      <div class="toolbar"><input id="search-input" type="search" placeholder="Search title, creator, category..."><select id="category-filter"><option value="">All categories</option></select><select id="type-filter"><option value="">Physical + digital</option><option>Physical</option><option>Digital</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Title / Creator</th><th>Category</th><th>Format / Platform</th><th>Type</th><th>Available</th><th>Actions</th></tr></thead><tbody id="catalogue-table"></tbody></table></div>
+    </section>
+
+    <section id="members-page" class="page">
+      <div class="section-heading"><div><p class="eyebrow">PEOPLE</p><h2>Library members</h2><p class="muted">Register members who can borrow or access resources.</p></div><button class="primary" id="add-member">+ Register member</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th></tr></thead><tbody id="members-table"></tbody></table></div>
+    </section>
+
+    <section id="transactions-page" class="page">
+      <div class="section-heading"><div><p class="eyebrow">CIRCULATION</p><h2>Transactions</h2><p class="muted">Track physical loans and digital access periods.</p></div><button class="primary" id="new-transaction">+ New transaction</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Ref</th><th>Media ID</th><th>Member ID</th><th>Mode</th><th>Due / expiry</th><th>Status</th><th>Action</th></tr></thead><tbody id="transactions-table"></tbody></table></div>
+    </section>
+
+    <section id="reports-page" class="page">
+      <div class="section-heading"><div><p class="eyebrow">INSIGHTS</p><h2>Inventory reports</h2></div></div>
+      <div class="report-grid" id="report-grid"></div>
+    </section>
+
+    <footer>LibraNova · BIT First Semester Project · Local catalogue</footer>
+  </main>
+
+  <dialog id="media-dialog">
+    <form id="media-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">COLLECTION</p><h2>Add media item</h2></div><button type="button" class="close" data-close="media-dialog">×</button></div>
+      <div class="form-grid">
+        <label class="wide">Title<input name="title" required maxlength="99" placeholder="Enter title"></label>
+        <label>Creator<input name="creator" required maxlength="79" placeholder="Author / artist / developer"></label>
+        <label>Category<input name="category" required list="category-options" maxlength="39" placeholder="Books, Movies, or custom"></label>
+        <datalist id="category-options"><option>Books</option><option>Movies</option><option>Songs</option><option>Music</option><option>Games</option><option>Magazines</option><option>Research Papers</option><option>Documentaries</option></datalist>
+        <label>Format<input name="format" maxlength="39" placeholder="Paperback, MP3, DVD..."></label>
+        <label>Platform<input name="platform" maxlength="39" placeholder="PC, PlayStation, Web, N/A"></label>
+        <label>Release / publication year<input name="year" type="number" min="1000" max="2100" value="2026" required></label>
+        <label>Media management<select name="type"><option>Physical</option><option>Digital</option></select></label>
+        <label>Copies / licences<input name="copies" type="number" min="1" max="100000" value="1" required></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="media-dialog">Cancel</button><button class="primary" type="submit">Save media</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="member-dialog">
+    <form id="member-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">MEMBERS</p><h2>Register member</h2></div><button type="button" class="close" data-close="member-dialog">×</button></div>
+      <div class="form-grid"><label class="wide">Full name<input name="name" required maxlength="79"></label><label class="wide">Email<input name="email" type="email" required maxlength="79"></label></div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="member-dialog">Cancel</button><button class="primary" type="submit">Register</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="transaction-dialog">
+    <form id="transaction-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">CIRCULATION</p><h2>New transaction</h2></div><button type="button" class="close" data-close="transaction-dialog">×</button></div>
+      <div class="form-grid"><label class="wide">Media item<select name="mediaId" required id="transaction-media"></select></label><label class="wide">Member<select name="memberId" required id="transaction-member"></select></label><label>Mode<select name="mode"><option>Physical loan</option><option>Digital access</option></select></label><label>Duration (days)<input name="days" type="number" min="1" max="365" value="14" required></label></div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close="transaction-dialog">Cancel</button><button class="primary" type="submit">Create transaction</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

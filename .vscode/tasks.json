@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build LibraNova",
+      "type": "process",
+      "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "args": ["-std=c11", "-Wall", "-Wextra", "-pedantic", "-g", "backend/main.c", "-o", "libranova.exe"],
+      "options": {"cwd": "${workspaceFolder}", "env": {"PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"}},
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Run LibraNova",
+      "type": "process",
+      "command": "node.exe",
+      "args": ["server.js"],
+      "options": {"cwd": "${workspaceFolder}", "env": {"PATH": "C:\\msys64\\ucrt64\\bin;${env:PATH}"}},
+      "dependsOn": "Build LibraNova",
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": []
+    }
+  ]
+}

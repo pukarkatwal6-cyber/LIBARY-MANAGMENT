@@ -1,0 +1,6 @@
+*.exe
+*.o
+*.dat
+data/
+node_modules/
+.env
